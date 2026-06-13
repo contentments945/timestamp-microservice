@@ -40,7 +40,7 @@ app.get("/api/:date?", (req, res) => {
     }
   }
 
-  if (date.toUTCString() === "Invalid Date") {
+  if (isNaN(date.getTime())) {
     return res.json({ error: "Invalid Date" });
   }
 
